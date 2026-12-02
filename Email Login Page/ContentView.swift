@@ -14,10 +14,23 @@ struct ContentView: View {
 }
 
 struct Home: View {
+    
+
+    
     var body: some View {
         VStack{
             
-            Login()
+            NavigationView{
+                ZStack{
+                    NavigationLink(
+                        destination: SignUp(),
+                        isActive: /*@START_MENU_TOKEN@*/.constant(true)/*@END_MENU_TOKEN@*/,
+                        label: {
+                            /*@START_MENU_TOKEN@*/Text("Navigate")/*@END_MENU_TOKEN@*/
+                        })
+
+                }
+            }
             
         }
     }
@@ -146,9 +159,9 @@ struct SignUp: View {
                     HStack(spacing: 15){
                         VStack{
                             if self.revisible{
-                                TextField("Password", text: self.$repass)
+                                TextField("Re-Enter", text: self.$repass)
                             } else {
-                                SecureField("Password", text: self.$repass)
+                                SecureField("Re-Enter", text: self.$repass)
                             }
                         }
                         Button(action: {
